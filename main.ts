@@ -1,14 +1,19 @@
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// The Funniest One-Line Excuse Your Printer Gave for Jamming Again.
+// Gate: 1 to 160 characters; the program checks the length itself.
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-// The printer's excuse, in its own voice, at 8:59 on deadline morning.
-const LINE =
-  "It printed the first page flawlessly at 8:59, then decided the other 47 were a lifestyle choice it no longer supports.";
+const text =
+  "I printed pages 1 to 8 perfectly, then ate page 9, the one with your name on it; you only visit me at 11:58 p.m., and my rollers keep receipts.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-// Gate self-check: the entry must be 1-160 UTF-8 characters, not only whitespace.
-if (LINE.length < 1 || LINE.length > 160 || LINE.trim().length === 0) {
-  throw new Error(`entry line must be 1-160 characters, got ${LINE.length}`);
+const ceiling = 160;
+const n = [...text].length;
+if (n < 1 || n > ceiling) {
+  throw new Error(`text is ${n} characters; the gate allows 1 to ${ceiling}`);
 }
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "./output";
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "entry.txt"), text, "utf8");
+console.log(text);
+console.error(`entry.txt: ${n} characters`);
